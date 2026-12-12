@@ -21,3 +21,6 @@ aside>*{flex:none}
 aside label{width:auto;text-align:center}#sn{max-width:150px;overflow-wrap:anywhere;text-align:center}
 footer{display:flex;align-items:center;gap:14px;padding:10px 16px}footer .row{flex-wrap:nowrap}
 #strip{flex:1;min-width:0;justify-content:flex-start;padding:6px}#strip button{height:auto;padding:4px}#strip canvas{width:80px;height:50px}
+@media(prefers-reduced-motion:reduce){button:hover{transform:none}}
+@media(max-width:800px){#app{height:auto;grid-template:"top" auto "tools" auto "stage" 65vw "side" auto "time" auto/minmax(0,1fr)}#tools{display:flex;flex-wrap:wrap}#tools button{width:64px}footer{flex-direction:column}footer .row{flex-wrap:wrap}#strip{width:100%}}
+#app{min-height:720px}footer{flex-wrap:wrap;row-gap:6px}
