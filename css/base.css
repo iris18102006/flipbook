@@ -18,3 +18,5 @@ aside{grid-area:side;padding:12px;display:flex;flex-direction:column;gap:12px;ov
 input{accent-color:var(--acc);width:100%}input[type=color]{height:34px}
 button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;height:32px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #tools button{height:40px;padding:0}
+#tools button[aria-pressed=true],#onion[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:2px solid var(--acc)}
