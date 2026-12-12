@@ -10,3 +10,6 @@ const TOOLS=[
 ['spray','Spray','A','M7 10h8v11H7zM9 10V6h4v4M17 4h.01M20 7h.01M20 3h.01'],
 ['move','Move drawing','V','M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'],
 ['turn','Rotate drawing (drag sideways)','T','M20 12a8 8 0 1 1-3-6M17 2v4h-4'],
+['scale','Resize drawing (drag sideways)','S','M4 14v6h6M20 10V4h-6M4 20l16-16']];
+[2,5,10,18,30,50].forEach(n=>{const b=document.createElement('button'),d=Math.min(26,n/2+4);b.setAttribute('aria-label','Size '+n);b.innerHTML='<i style="width:'+d+'px;height:'+d+'px"></i>';b.onclick=()=>{$('size').value=n;$('sv').textContent=n};$('dots').append(b)});
+function setTool(t){tool=t;[...$('tools').children].forEach(b=>b.setAttribute('aria-pressed',b.id===t))}
