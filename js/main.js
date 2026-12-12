@@ -21,3 +21,6 @@ onkeydown=e=>{const k=e.key.toLowerCase();if(e.target.tagName==='INPUT'&&e.targe
 setTool('pen');paint('#222325');refresh();
 const img=u=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(make(m));m.onerror=no;m.src=u});
 (async()=>{try{const d=await db,s=await new Promise(ok=>{const r=d.transaction('s').objectStore('s').get('a');r.onsuccess=()=>ok(r.result)});
+if(s&&s.length){frames=await Promise.all(s.map(o=>img(o.img)));i=0;refresh()}
+const c2=await new Promise(ok=>{const r=d.transaction('s').objectStore('s').get('c');r.onsuccess=()=>ok(r.result)});
+if(c2){clips=c2;lane()}else if(s)s.forEach((o,n)=>o.snd&&addClip(o.snd.name,o.snd.url,n));}catch(e){}})();
