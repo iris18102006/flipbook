@@ -44,3 +44,13 @@ async function exportVideo(){
   const rec=new MediaRecorder(stream,{mimeType:type}),data=[];
   rec.ondataavailable=e=>data.push(e.data);
   const done=new Promise(ok=>rec.onstop=ok);
+  rec.start();const t0=ac.currentTime+.05;
+  for(let n=0;n<loops;n++)sounds.forEach(s=>{if(!s)return;
+    const src=ac.createBufferSource(),gain=ac.createGain();src.buffer=s.buf;gain.gain.value=s.k.vol;
+    src.connect(gain).connect(dest);src.start(t0+n*loop+s.k.at/fps,s.k.cut);src.stop(t0+(n+1)*loop)});
+  await new Promise(ok=>{const timer=setInterval(()=>{const t=ac.currentTime-t0;
+    if(t>=loops*loop){clearInterval(timer);ok();return}
+    draw(Math.floor(Math.max(0,t)*fps)%frames.length)},15)});
+  rec.stop();await done;ac.close();
+  await saveFile('flipbook.'+(type.includes('mp4')?'mp4':'webm'),new Blob(data,{type}));
+}
