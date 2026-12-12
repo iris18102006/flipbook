@@ -8,3 +8,6 @@ button{font:inherit;height:46px;padding:0 16px;background:#fff;border:3px solid 
 button:hover{transform:rotate(-3deg) scale(1.06)}
 #onion[aria-pressed=true]{background:#7be0c3;border-color:var(--ink);color:var(--ink)}
 #tools{grid-template-columns:64px 64px;gap:10px;justify-content:center;align-content:start}
+#tools button{height:62px;padding:0}
+#tools button:nth-child(odd){rotate:-2deg}#tools button:nth-child(even){rotate:2deg}
+#tools button[aria-pressed=true]{background:#ff8fb0;border-color:var(--ink);border-width:5px;scale:1.08}
