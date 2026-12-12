@@ -23,3 +23,6 @@ button:focus-visible{outline:2px solid var(--acc)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 footer{grid-area:time;padding:8px 12px;display:grid;gap:8px}
 #fps{width:110px}
+#strip{display:flex;gap:8px;overflow-x:auto;padding:2px}
+#strip button{height:auto;padding:3px;flex:none;flex-direction:column;gap:2px}
+#strip button[aria-pressed=true]{border:2px solid var(--acc)}
