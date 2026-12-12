@@ -36,3 +36,6 @@ aside{overflow:visible}
 aside{justify-content:safe center;padding-top:0}
 #sw{margin-top:30px}aside label:has(#col){margin-top:30px}
 #tools{overflow:visible}
+#tools button{position:relative}
+#tools button:hover{transform:none;rotate:0deg;z-index:20}
+#tools button:hover::after,#tools button:focus-visible::after{content:attr(data-tip);position:absolute;left:8px;top:calc(100% + 6px);white-space:nowrap;background:#000;color:#fff;font:400 14px system-ui,sans-serif;padding:7px 11px;border-radius:9px;pointer-events:none}
