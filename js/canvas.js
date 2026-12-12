@@ -3,3 +3,5 @@ function refresh(){show();$('strip').replaceChildren(...frames.map((f,n)=>{const
 const db=new Promise((ok,no)=>{const r=indexedDB.open('flip',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=no});db.catch(()=>{});
 function changed(){refresh();clearTimeout(saveT);saveT=setTimeout(async()=>{try{(await db).transaction('s','readwrite').objectStore('s').put(frames.map(f=>({img:f.toDataURL()})),'a')}catch(e){}},500)}
 function remember(){const f=frames[i];f.undo.push(snap());if(f.undo.length>20)f.undo.shift();f.redo=[]}
+function swap(from,to){stop();const f=frames[i],d=f[from].pop();if(d){f[to].push(snap());ctx().putImageData(d,0,0);changed()}}
+function pos(e){const r=c.getBoundingClientRect();return[Math.floor((e.clientX-r.left)*800/r.width),Math.floor((e.clientY-r.top)*500/r.height)]}
