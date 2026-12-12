@@ -8,3 +8,5 @@ function keep(){clearTimeout(keep.t);keep.t=setTimeout(async()=>{try{(await db).
 function side(){$('sn').textContent=sel?sel.name+', starts on frame '+(sel.at+1):'Click a sound on the track';if(sel){$('vol').value=sel.vol;$('cut').max=Math.max(0,sel.len-.1);$('cut').value=sel.cut}}
 function lane(){
   const L=$('lane');L.style.width=frames.length*W+'px';L.style.height=Math.max(1,clips.length)*30+20+'px';
+  L.replaceChildren(...frames.map((f,n)=>{const m=document.createElement('span');m.className='tick'+(n===i?' now':'');m.style.left=n*W+'px';m.textContent=n+1;return m}),
+  ...clips.map((k,r)=>{k.at=Math.min(k.at,frames.length-1);const d=document.createElement('div');d.className='clip'+(k===sel?' on':'');d.textContent=k.name;
