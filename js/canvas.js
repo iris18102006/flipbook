@@ -5,3 +5,6 @@ function changed(){refresh();clearTimeout(saveT);saveT=setTimeout(async()=>{try{
 function remember(){const f=frames[i];f.undo.push(snap());if(f.undo.length>20)f.undo.shift();f.redo=[]}
 function swap(from,to){stop();const f=frames[i],d=f[from].pop();if(d){f[to].push(snap());ctx().putImageData(d,0,0);changed()}}
 function pos(e){const r=c.getBoundingClientRect();return[Math.floor((e.clientX-r.left)*800/r.width),Math.floor((e.clientY-r.top)*500/r.height)]}
+function draw(){
+  const g=ctx(),a=pts[0],b=pts[pts.length-1];g.putImageData(base,0,0);g.save();
+  g.strokeStyle=g.fillStyle=$('col').value;g.lineCap=g.lineJoin='round';
