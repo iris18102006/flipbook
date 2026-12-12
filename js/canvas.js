@@ -1,17 +1,25 @@
+const snapP=()=>{const s=snap();s.pics=frames[i].pics.map(p=>({...p}));return s};
+function drawPic(g,p){g.save();g.translate(p.cx,p.cy);g.rotate(p.rot);g.drawImage(p.img,-p.w/2,-p.h/2,p.w,p.h);g.restore()}
+function drawFrame(g,f){f.pics.forEach(p=>{if(!p.front)drawPic(g,p)});g.drawImage(f,0,0);f.pics.forEach(p=>{if(p.front)drawPic(g,p)})}
+let ghostC;
+function ghost(f){if(!f.pics.length){x.drawImage(f,0,0);return}
+  if(!ghostC){ghostC=document.createElement('canvas');ghostC.width=800;ghostC.height=500}
+  const g=ghostC.getContext('2d');g.clearRect(0,0,800,500);drawFrame(g,f);x.drawImage(ghostC,0,0)}
 function show(){
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#d9d6cf';x.fillRect(0,0,800,500);
   x.setTransform(view.z,0,0,view.z,view.x,view.y);x.imageSmoothingEnabled=view.z<3;
   x.fillStyle='#fff';x.fillRect(0,0,800,500);
-  if(onion&&!timer&&i>0){x.globalAlpha=.2;x.drawImage(frames[i-1],0,0);x.globalAlpha=1}
-  x.drawImage(frames[i],0,0);
+  if(onion&&!timer&&i>0){x.globalAlpha=.2;ghost(frames[i-1]);x.globalAlpha=1}
+  drawFrame(x,frames[i]);
+  if(typeof drawSel==='function')drawSel(x);
   if(view.z!==1||view.x||view.y){x.strokeStyle='#0006';x.lineWidth=1/view.z;x.strokeRect(0,0,800,500)}
   x.setTransform(1,0,0,1,0,0);
 }
-function refresh(){show();$('strip').replaceChildren(...frames.map((f,n)=>{const b=document.createElement('button'),t=document.createElement('canvas');t.width=160;t.height=100;t.getContext('2d').drawImage(f,0,0,160,100);b.setAttribute('aria-pressed',n===i);b.append(t,(n+1));b.onclick=()=>{stop();i=n;refresh()};return b}));lane()}
+function refresh(){show();$('strip').replaceChildren(...frames.map((f,n)=>{const b=document.createElement('button'),t=document.createElement('canvas');t.width=160;t.height=100;const tg=t.getContext('2d');tg.scale(.2,.2);drawFrame(tg,f);b.setAttribute('aria-pressed',n===i);b.append(t,(n+1));b.onclick=()=>{stop();i=n;refresh()};return b}));lane()}
 const db=new Promise((ok,no)=>{const r=indexedDB.open('flip',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=no});db.catch(()=>{});
-function changed(){refresh();clearTimeout(saveT);saveT=setTimeout(async()=>{try{(await db).transaction('s','readwrite').objectStore('s').put(frames.map(f=>({img:f.toDataURL()})),'a')}catch(e){}},500)}
-function remember(){const f=frames[i];f.undo.push(snap());if(f.undo.length>20)f.undo.shift();f.redo=[]}
-function swap(from,to){stop();const f=frames[i],d=f[from].pop();if(d){f[to].push(snap());ctx().putImageData(d,0,0);changed()}}
+function changed(){refresh();clearTimeout(saveT);saveT=setTimeout(async()=>{try{(await db).transaction('s','readwrite').objectStore('s').put(frames.map(f=>({img:f.toDataURL(),pics:f.pics.map(({img,...r})=>r)})),'a')}catch(e){}},500)}
+function remember(){const f=frames[i];f.undo.push(snapP());if(f.undo.length>20)f.undo.shift();f.redo=[]}
+function swap(from,to){stop();const f=frames[i],d=f[from].pop();if(d){f[to].push(snapP());ctx().putImageData(d,0,0);if(d.pics)f.pics=d.pics;changed()}}
 function pos(e){const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*800/r.width,my=(e.clientY-r.top)*500/r.height;return[Math.floor((mx-view.x)/view.z),Math.floor((my-view.y)/view.z)]}
 function draw(){
   const g=ctx(),a=pts[0],b=pts[pts.length-1];g.putImageData(base,0,0);g.save();

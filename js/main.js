@@ -1,5 +1,5 @@
 $('undo').onclick=()=>swap('undo','redo');$('redo').onclick=()=>swap('redo','undo');
-$('clear').onclick=()=>{stop();remember();ctx().clearRect(0,0,800,500);changed()};
+$('clear').onclick=()=>{stop();remember();ctx().clearRect(0,0,800,500);frames[i].pics=[];changed()};
 $('onion').onclick=()=>{onion=!onion;$('onion').setAttribute('aria-pressed',onion);show()};
 $('size').oninput=e=>$('sv').textContent=e.target.value;
 $('col').oninput=e=>paint(e.target.value);
@@ -21,6 +21,6 @@ onkeydown=e=>{const k=e.key.toLowerCase();if(e.target.tagName==='INPUT'&&e.targe
 setTool('pen');paint('#222325');refresh();
 const img=u=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(make(m));m.onerror=no;m.src=u});
 (async()=>{try{const d=await db,s=await new Promise(ok=>{const r=d.transaction('s').objectStore('s').get('a');r.onsuccess=()=>ok(r.result)});
-if(s&&s.length){frames=await Promise.all(s.map(o=>img(o.img)));i=0;refresh()}
+if(s&&s.length){frames=await Promise.all(s.map(async o=>{const f=await img(o.img);f.pics=await Promise.all((o.pics||[]).map(async p=>{const m=new Image;await new Promise(ok=>{m.onload=m.onerror=ok;m.src=p.src});return{...p,img:m}}));return f}));i=0;refresh()}
 const c2=await new Promise(ok=>{const r=d.transaction('s').objectStore('s').get('c');r.onsuccess=()=>ok(r.result)});
 if(c2){clips=c2;lane()}else if(s)s.forEach((o,n)=>o.snd&&addClip(o.snd.name,o.snd.url,n));}catch(e){}})();

@@ -5,7 +5,7 @@ A cartoony 2D frame-by-frame animation app that runs in the browser.
 ## Features
 - Pen, marker, eraser, fill, shapes, spray, eyedropper
 - Move, rotate and resize a drawing
-- Add pictures from files (button, drag and drop, paste) or from an image link; with several files the first goes on this frame and the rest become new frames
+- Add pictures from files (button, drag and drop, paste) or from an image link. Pictures stay editable: with the Edit pictures tool (P) select one to move, resize by a corner, rotate by the top dot, send it behind the drawing, merge it into the drawing or delete it. Add more at any time; they are saved and undoable
 - Onion skin, undo and redo
 - Sound track: drag clips, set volume, trim the start
 - Autosaves in your browser

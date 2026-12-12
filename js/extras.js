@@ -36,7 +36,7 @@ async function exportVideo(){
   const sounds=await Promise.all(clips.map(async k=>{try{
     const bytes=Uint8Array.from(atob(k.url.split(',')[1]),c=>c.charCodeAt(0));
     return{k,buf:await ac.decodeAudioData(bytes.buffer)}}catch(e){return null}}));
-  const draw=n=>{g.fillStyle='#fff';g.fillRect(0,0,800,500);g.drawImage(frames[n],0,0)};
+  const draw=n=>{g.fillStyle='#fff';g.fillRect(0,0,800,500);drawFrame(g,frames[n])};
   draw(0);
   const stream=out.captureStream(30);
   if(clips.length)stream.addTrack(dest.stream.getAudioTracks()[0]);
