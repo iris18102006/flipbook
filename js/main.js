@@ -14,3 +14,5 @@ $('mute').onclick=()=>{stop();clips=clips.filter(k=>k!==sel);auds.delete(sel);se
 $('vol').oninput=e=>{if(sel){sel.vol=+e.target.value;aud(sel);keep()}};
 $('cut').oninput=e=>{if(sel){stop();sel.cut=+e.target.value;lane();keep()}};
 onkeydown=e=>{const k=e.key.toLowerCase();if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;
+  if(e.ctrlKey||e.metaKey){if(k==='z'){e.preventDefault();e.shiftKey?swap('redo','undo'):swap('undo','redo')}return}
+  const t=TOOLS.find(t=>t[2].toLowerCase()===k);if(t)setTool(t[0]);
