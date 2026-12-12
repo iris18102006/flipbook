@@ -1,2 +1,5 @@
 const W=48,auds=new Map();let clips=[],sel=null;
 function aud(k){let a=auds.get(k);if(!a){a=new Audio(k.url);auds.set(k,a)}a.volume=k.vol;return a}
+function ring(k){const a=aud(k);a.currentTime=k.cut;a.play().catch(()=>{})}
+function hit(){clips.forEach(k=>{if(k.at===i)ring(k)})}
+function quiet(){auds.forEach(a=>a.pause())}
