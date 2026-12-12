@@ -10,3 +10,8 @@ function blip(freq,vol,len){
 }
 addEventListener('pointerdown',e=>{ui=ui||new AudioContext();ui.resume().then(()=>{if(e.target.closest('button'))blip(620,.18,.09)})},true);
 addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&b!==lastBtn)blip(1300,.05,.04);lastBtn=b});
+function headerButton(d,label){
+  const b=document.createElement('button');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg><span></span>';
+  b.lastChild.textContent=label;document.querySelector('header').append(b);return b;
+}
