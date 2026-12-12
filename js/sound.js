@@ -18,3 +18,5 @@ function lane(){
   side();
 }
 function play(){if(timer)return stop();i=0;timer=setInterval(()=>{i=(i+1)%frames.length;if(!i)quiet();show();mark();hit()},1000/$('fps').value);$('play').textContent='Stop';show();mark();hit()}
+function mark(){document.querySelectorAll('.tick').forEach((t,n)=>t.classList.toggle('now',n===i))}
+function insert(src){stop();frames.splice(++i,0,make(src));changed()}
