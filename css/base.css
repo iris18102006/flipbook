@@ -26,3 +26,5 @@ footer{grid-area:time;padding:8px 12px;display:grid;gap:8px}
 #strip{display:flex;gap:8px;overflow-x:auto;padding:2px}
 #strip button{height:auto;padding:3px;flex:none;flex-direction:column;gap:2px}
 #strip button[aria-pressed=true]{border:2px solid var(--acc)}
+#strip canvas{width:88px;height:55px;background:#fff}
+@media(max-width:700px){html,body{height:auto}#app{height:auto;grid-template:"top" auto "tools" auto "stage" 65vw "side" auto "time" auto/minmax(0,1fr)}header{padding:8px}#tools{display:flex;flex-wrap:wrap}#tools button{width:40px}}
