@@ -15,3 +15,6 @@ function lane(){
       d.onpointermove=m=>{k.at=Math.max(0,Math.min(frames.length-1,a0+Math.round((m.clientX-x0)/W)));d.style.left=k.at*W+'px';side()};
       d.onpointerup=d.onpointercancel=()=>{d.onpointermove=null;lane();keep()}};
     return d}));
+  side();
+}
+function play(){if(timer)return stop();i=0;timer=setInterval(()=>{i=(i+1)%frames.length;if(!i)quiet();show();mark();hit()},1000/$('fps').value);$('play').textContent='Stop';show();mark();hit()}
