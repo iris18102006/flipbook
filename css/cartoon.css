@@ -6,3 +6,5 @@ body{font:700 18px Gaegu,cursive;color:var(--ink)}
 header{padding:8px 16px}header b{font:40px "Luckiest Guy",cursive;color:#ff5c8a;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
 button{font:inherit;height:46px;padding:0 16px;background:#fff;border:3px solid var(--ink);border-radius:var(--wob)}
 button:hover{transform:rotate(-3deg) scale(1.06)}
+#onion[aria-pressed=true]{background:#7be0c3;border-color:var(--ink);color:var(--ink)}
+#tools{grid-template-columns:64px 64px;gap:10px;justify-content:center;align-content:start}
