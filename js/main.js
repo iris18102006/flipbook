@@ -16,3 +16,6 @@ $('cut').oninput=e=>{if(sel){stop();sel.cut=+e.target.value;lane();keep()}};
 onkeydown=e=>{const k=e.key.toLowerCase();if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;
   if(e.ctrlKey||e.metaKey){if(k==='z'){e.preventDefault();e.shiftKey?swap('redo','undo'):swap('undo','redo')}return}
   const t=TOOLS.find(t=>t[2].toLowerCase()===k);if(t)setTool(t[0]);
+  else if(k===' '){e.preventDefault();play()}
+  else if(k==='arrowleft'||k==='arrowright'){e.preventDefault();stop();i=(i+(k==='arrowleft'?-1:1)+frames.length)%frames.length;refresh()}};
+setTool('pen');paint('#222325');refresh();
