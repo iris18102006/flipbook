@@ -28,3 +28,5 @@ function flood([sx,sy]){
   while(q.length){const p=q.pop();if(seen[p])continue;seen[p]=1;const k=p*4;
     if(o.some((v,j)=>Math.abs(d[k+j]-v)>60))continue;
     d.set(n,k);const px=p%800;
+    if(px)q.push(p-1);if(px<799)q.push(p+1);if(p>=800)q.push(p-800);if(p<399200)q.push(p+800)}
+  ctx().putImageData(img,0,0);
