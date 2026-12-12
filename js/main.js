@@ -8,3 +8,6 @@ $('add').onclick=()=>insert();$('dup').onclick=()=>insert(frames[i]);
 $('del').onclick=()=>{stop();if(frames.length>1){frames.splice(i,1);i=Math.max(0,i-1)}else frames=[make()];changed()};
 $('load').onclick=()=>$('file').click();
 function addClip(name,url,at){const k={name,url,at,vol:1,cut:0,len:1},a=new Audio(url);clips.push(k);sel=k;a.onloadedmetadata=()=>{if(isFinite(a.duration))k.len=a.duration;lane();keep()};lane();keep()}
+$('file').onchange=e=>{const a=e.target.files[0];if(!a)return;const r=new FileReader;r.onload=()=>{stop();addClip(a.name,r.result,i)};r.readAsDataURL(a);e.target.value=''};
+$('hear').onclick=()=>{stop();if(sel)ring(sel)};
+$('mute').onclick=()=>{stop();clips=clips.filter(k=>k!==sel);auds.delete(sel);sel=null;lane();keep()};
