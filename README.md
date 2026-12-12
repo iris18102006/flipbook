@@ -17,5 +17,6 @@ Open `index.html`, or run `python3 -m http.server` in this folder.
 - Left and right arrows: change frame
 - Ctrl+Z: undo, Ctrl+Shift+Z: redo
 
-## Next
-- Export to GIF or video
+## Extras
+- Click and hover sounds, with a mute button
+- Download your animation as MP4 or WebM
