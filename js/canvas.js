@@ -23,3 +23,5 @@ function draw(){
   g.restore();show();
 }
 function flood([sx,sy]){
+  const img=snap(),d=img.data,h=$('col').value,n=[1,3,5].map(k=>parseInt(h.substr(k,2),16)).concat(255);
+  const s=(sy*800+sx)*4,o=[d[s],d[s+1],d[s+2],d[s+3]],seen=new Uint8Array(400000),q=[sy*800+sx];
