@@ -1,3 +1,5 @@
 
 :root:root:root{--ink:#241a2e;--acc:#ff5c8a;--wob:255px 18px 225px 18px/18px 225px 18px 255px;color-scheme:light}
 body{font:700 18px Gaegu,cursive;color:var(--ink)}
+#app{grid-template:"top top top" auto "tools stage side" minmax(0,1fr) "time time time" auto/156px minmax(0,1fr) 164px;gap:0;height:100%;min-height:640px;background:radial-gradient(#f2b233 2px,transparent 3px) 0 0/22px 22px #ffd35c}
+#app>*,#stage{background:transparent!important}
