@@ -54,3 +54,9 @@ async function exportVideo(){
   rec.stop();await done;ac.close();
   await saveFile('flipbook.'+(type.includes('mp4')?'mp4':'webm'),new Blob(data,{type}));
 }
+vidBtn.onclick=async()=>{
+  vidBtn.disabled=true;vidBtn.lastChild.textContent='Recording…';
+  try{await exportVideo();vidBtn.lastChild.textContent='Download video'}
+  catch(e){vidBtn.lastChild.textContent='Export failed, try again'}
+  vidBtn.disabled=false;
+};
