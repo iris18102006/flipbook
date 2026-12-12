@@ -3,3 +3,6 @@ $('clear').onclick=()=>{stop();remember();ctx().clearRect(0,0,800,500);changed()
 $('onion').onclick=()=>{onion=!onion;$('onion').setAttribute('aria-pressed',onion);show()};
 $('size').oninput=e=>$('sv').textContent=e.target.value;
 $('col').oninput=e=>paint(e.target.value);
+$('play').onclick=play;$('fps').oninput=e=>{$('fv').textContent=e.target.value+' fps';lane();if(timer){stop();play()}};
+$('add').onclick=()=>insert();$('dup').onclick=()=>insert(frames[i]);
+$('del').onclick=()=>{stop();if(frames.length>1){frames.splice(i,1);i=Math.max(0,i-1)}else frames=[make()];changed()};
