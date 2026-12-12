@@ -6,3 +6,5 @@ const TOOLS=[
 ['line','Line','L','M5 19L19 5'],
 ['rect','Rectangle','R','M4 6h16v12H4z'],
 ['oval','Ellipse','O','M3 12a9 7 0 1 0 18 0a9 7 0 1 0-18 0'],
+['pick','Eyedropper','I','M4 20v-3L14 7l3 3L7 20zM13 5l6 6M15 7l3-4 3 3-4 3'],
+['spray','Spray','A','M7 10h8v11H7zM9 10V6h4v4M17 4h.01M20 7h.01M20 3h.01'],
