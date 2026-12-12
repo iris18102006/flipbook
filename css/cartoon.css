@@ -29,3 +29,5 @@ footer{display:flex;align-items:center;gap:14px;padding:10px 16px}footer .row{fl
 .tick{position:absolute;top:0;bottom:0;width:48px;border-left:1px solid #241a2e33;font-size:14px;padding-left:4px}.tick.now{background:#ff5c8a33}
 .clip{position:absolute;height:26px;line-height:22px;padding:0 8px;overflow:hidden;white-space:nowrap;background:#7be0c3;border:2px solid var(--ink);border-radius:10px;cursor:grab;touch-action:none;font-size:15px}
 .clip.on{background:#ff8fb0}
+header svg{width:24px;height:24px;stroke-width:2.6}
+aside{overflow:visible}
