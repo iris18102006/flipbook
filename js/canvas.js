@@ -15,3 +15,6 @@ function draw(){
   if(tool==='spray'){const r=+$('size').value*2+6;pts.forEach((p,j)=>{for(let k=0;k<12;k++){const q=r*((j*5+k*7)%13)/13,n=j*7+k*2.4;g.fillRect(p[0]+Math.cos(n)*q,p[1]+Math.sin(n)*q,2,2)}});g.restore();show();return}
   if(tool==='marker')g.globalAlpha=.45;
   if(tool==='era')g.globalCompositeOperation='destination-out';
+  g.beginPath();
+  if(tool==='rect')g.rect(a[0],a[1],b[0]-a[0],b[1]-a[1]);
+  else if(tool==='oval')g.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);
