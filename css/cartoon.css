@@ -18,3 +18,6 @@ aside>*{flex:none}
 #dots{display:grid;gap:6px;grid-template-columns:repeat(3,44px)}#dots button{height:40px;padding:0}#dots i{background:var(--ink);border-radius:50%}aside label:first-of-type{display:none}
 #sw{grid-template-columns:repeat(4,32px)}#sw button{height:32px;padding:0;border-radius:48% 52% 45% 55%}
 #sw button[aria-pressed=true]{outline:4px solid var(--ink)}
+aside label{width:auto;text-align:center}#sn{max-width:150px;overflow-wrap:anywhere;text-align:center}
+footer{display:flex;align-items:center;gap:14px;padding:10px 16px}footer .row{flex-wrap:nowrap}
+#strip{flex:1;min-width:0;justify-content:flex-start;padding:6px}#strip button{height:auto;padding:4px}#strip canvas{width:80px;height:50px}
