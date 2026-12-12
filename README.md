@@ -14,3 +14,6 @@ Open `index.html`, or run `python3 -m http.server` in this folder.
 
 ## Shortcuts
 - Space: play or stop
+- Left and right arrows: change frame
+- Ctrl+Z: undo, Ctrl+Shift+Z: redo
+
