@@ -33,3 +33,5 @@ function flood([sx,sy]){
 }
 c.onpointerdown=e=>{
   stop();const p=pos(e);
+  if(p[0]<0||p[1]<0||p[0]>799||p[1]>499)return;
+  if(tool==='pick'){const d=ctx().getImageData(p[0],p[1],1,1).data;paint(d[3]?'#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join(''):'#ffffff');return}
