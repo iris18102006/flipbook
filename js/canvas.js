@@ -1,0 +1,2 @@
+function show(){x.clearRect(0,0,800,500);if(onion&&!timer&&i>0){x.globalAlpha=.2;x.drawImage(frames[i-1],0,0);x.globalAlpha=1}x.drawImage(frames[i],0,0)}
+function refresh(){show();$('strip').replaceChildren(...frames.map((f,n)=>{const b=document.createElement('button'),t=document.createElement('canvas');t.width=160;t.height=100;t.getContext('2d').drawImage(f,0,0,160,100);b.setAttribute('aria-pressed',n===i);b.append(t,(n+1));b.onclick=()=>{stop();i=n;refresh()};return b}));lane()}
