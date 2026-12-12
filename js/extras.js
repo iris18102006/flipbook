@@ -18,3 +18,12 @@ function headerButton(d,label){
 const muteBtn=headerButton('M4 9h4l5-4v14l-5-4H4zM17 8q4 4 0 8',muted?'Clicks off':'Clicks on');
 muteBtn.onclick=()=>{muted=!muted;muteBtn.lastChild.textContent=muted?'Clicks off':'Clicks on';try{localStorage.setItem('flipMute',muted?'1':'0')}catch(e){}};
 
+// video export
+const dlReady=window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null);
+const vidBtn=headerButton('M12 3v12M7 10l5 5 5-5M4 21h16','Download video');
+async function saveFile(name,blob){
+  const d=await dlReady;
+  if(d)return d.save({filename:name,data:blob});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
