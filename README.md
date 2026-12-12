@@ -7,3 +7,6 @@ A cartoony 2D frame-by-frame animation app that runs in the browser.
 - Move, rotate and resize a drawing
 - Onion skin, undo and redo
 - Sound track: drag clips, set volume, trim the start
+- Autosaves in your browser
+
+## Run it
