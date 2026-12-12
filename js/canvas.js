@@ -30,3 +30,6 @@ function flood([sx,sy]){
     d.set(n,k);const px=p%800;
     if(px)q.push(p-1);if(px<799)q.push(p+1);if(p>=800)q.push(p-800);if(p<399200)q.push(p+800)}
   ctx().putImageData(img,0,0);
+}
+c.onpointerdown=e=>{
+  stop();const p=pos(e);
