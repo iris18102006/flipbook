@@ -15,3 +15,6 @@ function headerButton(d,label){
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg><span></span>';
   b.lastChild.textContent=label;document.querySelector('header').append(b);return b;
 }
+const muteBtn=headerButton('M4 9h4l5-4v14l-5-4H4zM17 8q4 4 0 8',muted?'Clicks off':'Clicks on');
+muteBtn.onclick=()=>{muted=!muted;muteBtn.lastChild.textContent=muted?'Clicks off':'Clicks on';try{localStorage.setItem('flipMute',muted?'1':'0')}catch(e){}};
+
