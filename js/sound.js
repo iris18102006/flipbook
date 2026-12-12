@@ -5,3 +5,6 @@ function hit(){clips.forEach(k=>{if(k.at===i)ring(k)})}
 function quiet(){auds.forEach(a=>a.pause())}
 function stop(){quiet();if(timer){clearInterval(timer);timer=null;$('play').textContent='Play';refresh()}}
 function keep(){clearTimeout(keep.t);keep.t=setTimeout(async()=>{try{(await db).transaction('s','readwrite').objectStore('s').put(clips,'c')}catch(e){}},300)}
+function side(){$('sn').textContent=sel?sel.name+', starts on frame '+(sel.at+1):'Click a sound on the track';if(sel){$('vol').value=sel.vol;$('cut').max=Math.max(0,sel.len-.1);$('cut').value=sel.cut}}
+function lane(){
+  const L=$('lane');L.style.width=frames.length*W+'px';L.style.height=Math.max(1,clips.length)*30+20+'px';
