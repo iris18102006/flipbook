@@ -18,3 +18,5 @@ function draw(){
   g.beginPath();
   if(tool==='rect')g.rect(a[0],a[1],b[0]-a[0],b[1]-a[1]);
   else if(tool==='oval')g.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);
+  else{g.moveTo(...a);(tool==='line'?[b]:pts).forEach(p=>g.lineTo(...p))}
+  if($('solid').checked&&(tool==='rect'||tool==='oval'))g.fill();else g.stroke();
