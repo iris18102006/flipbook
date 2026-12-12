@@ -6,3 +6,5 @@ $('col').oninput=e=>paint(e.target.value);
 $('play').onclick=play;$('fps').oninput=e=>{$('fv').textContent=e.target.value+' fps';lane();if(timer){stop();play()}};
 $('add').onclick=()=>insert();$('dup').onclick=()=>insert(frames[i]);
 $('del').onclick=()=>{stop();if(frames.length>1){frames.splice(i,1);i=Math.max(0,i-1)}else frames=[make()];changed()};
+$('load').onclick=()=>$('file').click();
+function addClip(name,url,at){const k={name,url,at,vol:1,cut:0,len:1},a=new Audio(url);clips.push(k);sel=k;a.onloadedmetadata=()=>{if(isFinite(a.duration))k.len=a.duration;lane();keep()};lane();keep()}
