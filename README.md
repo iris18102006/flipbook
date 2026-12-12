@@ -17,3 +17,5 @@ Open `index.html`, or run `python3 -m http.server` in this folder.
 - Left and right arrows: change frame
 - Ctrl+Z: undo, Ctrl+Shift+Z: redo
 
+## Next
+- Export to GIF or video
