@@ -38,3 +38,5 @@ c.onpointerdown=e=>{
   remember();if(tool==='fill'){flood(p);changed();return}
   c.setPointerCapture(e.pointerId);base=snap();pts=[p,p];draw();
 };
+c.onpointermove=e=>{if(pts){pts.push(pos(e));draw()}};
+c.onpointerup=c.onpointercancel=()=>{if(pts){pts=null;changed()}};
