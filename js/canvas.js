@@ -1,10 +1,18 @@
-function show(){x.clearRect(0,0,800,500);if(onion&&!timer&&i>0){x.globalAlpha=.2;x.drawImage(frames[i-1],0,0);x.globalAlpha=1}x.drawImage(frames[i],0,0)}
+function show(){
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#d9d6cf';x.fillRect(0,0,800,500);
+  x.setTransform(view.z,0,0,view.z,view.x,view.y);x.imageSmoothingEnabled=view.z<3;
+  x.fillStyle='#fff';x.fillRect(0,0,800,500);
+  if(onion&&!timer&&i>0){x.globalAlpha=.2;x.drawImage(frames[i-1],0,0);x.globalAlpha=1}
+  x.drawImage(frames[i],0,0);
+  if(view.z!==1||view.x||view.y){x.strokeStyle='#0006';x.lineWidth=1/view.z;x.strokeRect(0,0,800,500)}
+  x.setTransform(1,0,0,1,0,0);
+}
 function refresh(){show();$('strip').replaceChildren(...frames.map((f,n)=>{const b=document.createElement('button'),t=document.createElement('canvas');t.width=160;t.height=100;t.getContext('2d').drawImage(f,0,0,160,100);b.setAttribute('aria-pressed',n===i);b.append(t,(n+1));b.onclick=()=>{stop();i=n;refresh()};return b}));lane()}
 const db=new Promise((ok,no)=>{const r=indexedDB.open('flip',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=no});db.catch(()=>{});
 function changed(){refresh();clearTimeout(saveT);saveT=setTimeout(async()=>{try{(await db).transaction('s','readwrite').objectStore('s').put(frames.map(f=>({img:f.toDataURL()})),'a')}catch(e){}},500)}
 function remember(){const f=frames[i];f.undo.push(snap());if(f.undo.length>20)f.undo.shift();f.redo=[]}
 function swap(from,to){stop();const f=frames[i],d=f[from].pop();if(d){f[to].push(snap());ctx().putImageData(d,0,0);changed()}}
-function pos(e){const r=c.getBoundingClientRect();return[Math.floor((e.clientX-r.left)*800/r.width),Math.floor((e.clientY-r.top)*500/r.height)]}
+function pos(e){const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*800/r.width,my=(e.clientY-r.top)*500/r.height;return[Math.floor((mx-view.x)/view.z),Math.floor((my-view.y)/view.z)]}
 function draw(){
   const g=ctx(),a=pts[0],b=pts[pts.length-1];g.putImageData(base,0,0);g.save();
   g.strokeStyle=g.fillStyle=$('col').value;g.lineCap=g.lineJoin='round';
@@ -32,6 +40,7 @@ function flood([sx,sy]){
   ctx().putImageData(img,0,0);
 }
 c.onpointerdown=e=>{
+  if(e.button!==0)return;
   stop();const p=pos(e);
   if(p[0]<0||p[1]<0||p[0]>799||p[1]>499)return;
   if(tool==='pick'){const d=ctx().getImageData(p[0],p[1],1,1).data;paint(d[3]?'#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join(''):'#ffffff');return}
