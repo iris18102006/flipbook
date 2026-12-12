@@ -16,3 +16,5 @@ aside{grid-area:side;padding:12px;display:flex;flex-direction:column;gap:12px;ov
 #sw button{height:34px;padding:0;border-radius:6px}
 #sw button[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:2px}
 input{accent-color:var(--acc);width:100%}input[type=color]{height:34px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;height:32px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#tools button{height:40px;padding:0}
