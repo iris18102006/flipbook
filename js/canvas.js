@@ -8,3 +8,5 @@ function pos(e){const r=c.getBoundingClientRect();return[Math.floor((e.clientX-r
 function draw(){
   const g=ctx(),a=pts[0],b=pts[pts.length-1];g.putImageData(base,0,0);g.save();
   g.strokeStyle=g.fillStyle=$('col').value;g.lineCap=g.lineJoin='round';
+  g.lineWidth=+$('size').value*(tool==='era'||tool==='marker'?3:1);
+  if(tool==='move'||tool==='turn'||tool==='scale'){const t=make(),dx=b[0]-a[0];t.getContext('2d').putImageData(base,0,0);g.clearRect(0,0,800,500);g.translate(400,250);
