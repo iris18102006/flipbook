@@ -13,3 +13,5 @@ function draw(){
     if(tool==='move')g.translate(dx,b[1]-a[1]);else if(tool==='turn')g.rotate(dx/150);else{const k=Math.max(.1,1+dx/300);g.scale(k,k)}
     g.drawImage(t,-400,-250);g.restore();show();return}
   if(tool==='spray'){const r=+$('size').value*2+6;pts.forEach((p,j)=>{for(let k=0;k<12;k++){const q=r*((j*5+k*7)%13)/13,n=j*7+k*2.4;g.fillRect(p[0]+Math.cos(n)*q,p[1]+Math.sin(n)*q,2,2)}});g.restore();show();return}
+  if(tool==='marker')g.globalAlpha=.45;
+  if(tool==='era')g.globalCompositeOperation='destination-out';
