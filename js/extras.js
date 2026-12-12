@@ -27,3 +27,20 @@ async function saveFile(name,blob){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
+async function exportVideo(){
+  stop();
+  const out=document.createElement('canvas');out.width=800;out.height=500;
+  const g=out.getContext('2d'),fps=+$('fps').value,loop=frames.length/fps;
+  const loops=Math.max(1,Math.ceil(3/loop)),ac=new AudioContext(),dest=ac.createMediaStreamDestination();
+  await ac.resume();
+  const sounds=await Promise.all(clips.map(async k=>{try{
+    const bytes=Uint8Array.from(atob(k.url.split(',')[1]),c=>c.charCodeAt(0));
+    return{k,buf:await ac.decodeAudioData(bytes.buffer)}}catch(e){return null}}));
+  const draw=n=>{g.fillStyle='#fff';g.fillRect(0,0,800,500);g.drawImage(frames[n],0,0)};
+  draw(0);
+  const stream=out.captureStream(30);
+  if(clips.length)stream.addTrack(dest.stream.getAudioTracks()[0]);
+  const type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  const rec=new MediaRecorder(stream,{mimeType:type}),data=[];
+  rec.ondataavailable=e=>data.push(e.data);
+  const done=new Promise(ok=>rec.onstop=ok);
