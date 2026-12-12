@@ -11,3 +11,6 @@ function addClip(name,url,at){const k={name,url,at,vol:1,cut:0,len:1},a=new Audi
 $('file').onchange=e=>{const a=e.target.files[0];if(!a)return;const r=new FileReader;r.onload=()=>{stop();addClip(a.name,r.result,i)};r.readAsDataURL(a);e.target.value=''};
 $('hear').onclick=()=>{stop();if(sel)ring(sel)};
 $('mute').onclick=()=>{stop();clips=clips.filter(k=>k!==sel);auds.delete(sel);sel=null;lane();keep()};
+$('vol').oninput=e=>{if(sel){sel.vol=+e.target.value;aud(sel);keep()}};
+$('cut').oninput=e=>{if(sel){stop();sel.cut=+e.target.value;lane();keep()}};
+onkeydown=e=>{const k=e.key.toLowerCase();if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;
