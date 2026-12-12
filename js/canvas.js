@@ -10,3 +10,6 @@ function draw(){
   g.strokeStyle=g.fillStyle=$('col').value;g.lineCap=g.lineJoin='round';
   g.lineWidth=+$('size').value*(tool==='era'||tool==='marker'?3:1);
   if(tool==='move'||tool==='turn'||tool==='scale'){const t=make(),dx=b[0]-a[0];t.getContext('2d').putImageData(base,0,0);g.clearRect(0,0,800,500);g.translate(400,250);
+    if(tool==='move')g.translate(dx,b[1]-a[1]);else if(tool==='turn')g.rotate(dx/150);else{const k=Math.max(.1,1+dx/300);g.scale(k,k)}
+    g.drawImage(t,-400,-250);g.restore();show();return}
+  if(tool==='spray'){const r=+$('size').value*2+6;pts.forEach((p,j)=>{for(let k=0;k<12;k++){const q=r*((j*5+k*7)%13)/13,n=j*7+k*2.4;g.fillRect(p[0]+Math.cos(n)*q,p[1]+Math.sin(n)*q,2,2)}});g.restore();show();return}
