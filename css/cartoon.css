@@ -31,3 +31,6 @@ footer{display:flex;align-items:center;gap:14px;padding:10px 16px}footer .row{fl
 .clip.on{background:#ff8fb0}
 header svg{width:24px;height:24px;stroke-width:2.6}
 aside{overflow:visible}
+#sbar{flex-basis:100%;justify-content:center}#sbar label{display:flex;align-items:center;gap:6px;width:auto}#sbar input[type=range]{width:110px}
+#sbar #sn{max-width:260px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#sbar button{height:40px}
+aside{justify-content:safe center;padding-top:0}
