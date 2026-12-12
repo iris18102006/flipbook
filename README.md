@@ -16,6 +16,9 @@ Open `index.html`, or run `python3 -m http.server` in this folder.
 - Space: play or stop
 - Left and right arrows: change frame
 - Ctrl+Z: undo, Ctrl+Shift+Z: redo
+- Mouse wheel: zoom the paper at the cursor
+- Right mouse drag: move the paper (left mouse draws)
+- 0: reset zoom and position
 
 ## Extras
 - Click and hover sounds, with a mute button
