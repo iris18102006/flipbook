@@ -10,3 +10,5 @@ A cartoony 2D frame-by-frame animation app that runs in the browser.
 - Autosaves in your browser
 
 ## Run it
+Open `index.html`, or run `python3 -m http.server` in this folder.
+
