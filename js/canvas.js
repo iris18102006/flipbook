@@ -25,3 +25,6 @@ function draw(){
 function flood([sx,sy]){
   const img=snap(),d=img.data,h=$('col').value,n=[1,3,5].map(k=>parseInt(h.substr(k,2),16)).concat(255);
   const s=(sy*800+sx)*4,o=[d[s],d[s+1],d[s+2],d[s+3]],seen=new Uint8Array(400000),q=[sy*800+sx];
+  while(q.length){const p=q.pop();if(seen[p])continue;seen[p]=1;const k=p*4;
+    if(o.some((v,j)=>Math.abs(d[k+j]-v)>60))continue;
+    d.set(n,k);const px=p%800;
