@@ -19,3 +19,5 @@ onkeydown=e=>{const k=e.key.toLowerCase();if(e.target.tagName==='INPUT'&&e.targe
   else if(k===' '){e.preventDefault();play()}
   else if(k==='arrowleft'||k==='arrowright'){e.preventDefault();stop();i=(i+(k==='arrowleft'?-1:1)+frames.length)%frames.length;refresh()}};
 setTool('pen');paint('#222325');refresh();
+const img=u=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(make(m));m.onerror=no;m.src=u});
+(async()=>{try{const d=await db,s=await new Promise(ok=>{const r=d.transaction('s').objectStore('s').get('a');r.onsuccess=()=>ok(r.result)});
