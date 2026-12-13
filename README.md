@@ -36,3 +36,6 @@ Open `index.html`, or run `python3 -m http.server` in this folder.
 
 ## Link
 flipbook-draw.netlify.app
+
+
+MORE UPDATES COMING
